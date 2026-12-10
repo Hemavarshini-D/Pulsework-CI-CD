@@ -25,3 +25,10 @@ jobs:
 
       - name: Run tests
         run: npm test -- --runInBand
+
+      - name: Run snyk security audit
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
